@@ -919,6 +919,7 @@ typedef  ANSC_STATUS
     char*                           PANameWithPrefix;                                       \
     char*                           SdmXmlFile;                                             \
     char*                           OutboundIfName;                                         \
+    ANSC_LOCK                       OutboundIfNameLock;                                     \
                                                                                             \
     BOOL                            bBootstrapInformScheduled;                              \
     BOOL                            bBootInformScheduled;                                   \

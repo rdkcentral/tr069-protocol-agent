@@ -901,6 +901,12 @@ CcspManagementServer_ApplyNewOutboundAndKickAcs()
     int ifNameValSize = 0;
     errno_t rcIf = -1;
 
+    if (AnscSizeOfString(pFirstUpstreamIpInterface) + sizeof("Name") > sizeof(pIfNameParam))
+    {
+       CcspTraceError (("%s: FirstUpstreamIpInterface '%s' too long for parameter name buffer\n", __FUNCTION__, pFirstUpstreamIpInterface));
+       return ANSC_STATUS_FAILURE;
+    }
+
     rcIf = strcpy_s(pIfNameParam, sizeof(pIfNameParam), pFirstUpstreamIpInterface);
     ERR_CHK(rcIf);
     rcIf = strcat_s(pIfNameParam, sizeof(pIfNameParam), "Name");
