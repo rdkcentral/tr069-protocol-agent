@@ -220,10 +220,13 @@ CcspCwmpAcscoConnect
 	        pHttpClient->SetSessionIdleTimeout((ANSC_HANDLE)pHttpClient, ulSessionIdleTimeout);
 
             // fprintf(stderr, "<RT> %s: OutboundIfName = '%s'\n", __FUNCTION__, pCcspCwmpCpeController->OutboundIfName ? pCcspCwmpCpeController->OutboundIfName : "NULL");
+            /* copy the name under the same lock the setter uses, so a concurrent WAN switch cannot free it mid-copy */
+            AnscAcquireLock(&pCcspCwmpCpeController->OutboundIfNameLock);
             if ( pCcspCwmpCpeController->OutboundIfName && pCcspCwmpCpeController->OutboundIfName[0] 
                     &&  AnscSizeOfString(pCcspCwmpCpeController->OutboundIfName) < HTTP_MAX_DEVICE_NAME_SIZE)
             {
                rc = strcpy_s(pHttpClient->Property.BindToDevice.DeviceName, sizeof(pHttpClient->Property.BindToDevice.DeviceName) ,pCcspCwmpCpeController->OutboundIfName);
+               AnscReleaseLock(&pCcspCwmpCpeController->OutboundIfNameLock);
                if(rc != EOK)
                {
                   ERR_CHK(rc);
@@ -232,6 +235,7 @@ CcspCwmpAcscoConnect
             }
             else
             {
+                AnscReleaseLock(&pCcspCwmpCpeController->OutboundIfNameLock);
                 pHttpClient->Property.BindToDevice.DeviceName[0] = '\0';
             }
 		}

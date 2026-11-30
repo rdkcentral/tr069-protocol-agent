@@ -1880,7 +1880,9 @@ CcspCwmpCpecoSetOutboundIfName
     ANSC_STATUS                     returnStatus   = ANSC_STATUS_SUCCESS;
     PCCSP_CWMP_CPE_CONTROLLER_OBJECT     pMyObject      = (PCCSP_CWMP_CPE_CONTROLLER_OBJECT  )hThisObject;
 
+    AnscAcquireLock(&pMyObject->OutboundIfNameLock);
     pMyObject->OutboundIfName = pName;
+    AnscReleaseLock(&pMyObject->OutboundIfNameLock);
 
     return  returnStatus;
 }

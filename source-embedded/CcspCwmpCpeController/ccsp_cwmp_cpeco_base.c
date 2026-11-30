@@ -318,6 +318,8 @@ CcspCwmpCpecoRemove
         AnscFreeMemory(pMyObject->OutboundIfName);
     }
 
+    AnscFreeLock(&pMyObject->OutboundIfNameLock);
+
     AnscCoRemove((ANSC_HANDLE)pMyObject);
 
     return  ANSC_STATUS_SUCCESS;
@@ -627,6 +629,7 @@ CcspCwmpCpecoInitialize
     pMyObject->PACustomMapperFile       = NULL; 
     pMyObject->SdmXmlFile               = NULL;
     pMyObject->OutboundIfName           = NULL;
+    AnscInitializeLock(&pMyObject->OutboundIfNameLock);
 
     pMyObject->GetCcspCwmpAcsBroker         = CcspCwmpCpecoGetCcspCwmpAcsBroker;
     pMyObject->GetCcspCwmpProcessor      = CcspCwmpCpecoGetCcspCwmpProcessor;
