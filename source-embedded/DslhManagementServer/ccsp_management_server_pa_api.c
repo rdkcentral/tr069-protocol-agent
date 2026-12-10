@@ -322,7 +322,7 @@ static void ReadTr69TlvData (int ethwan_enable)
                     else
                         objectInfo[ManagementServerID].parameters[ManagementServerEnableCWMPID].value = AnscCloneString("false");
                 }
-                if(object2->URL && objectInfo[ManagementServerID].parameters[ManagementServerURLID].value){
+                if(object2->URL[0] && objectInfo[ManagementServerID].parameters[ManagementServerURLID].value){
                     rc = strcasecmp_s(object2->URL,strlen(object2->URL),objectInfo[ManagementServerID].parameters[ManagementServerURLID].value,&ind);
                     ERR_CHK(rc);
                     if ( rc != EOK || ind ){
